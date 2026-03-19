@@ -1,0 +1,43 @@
+
+
+### ✅ **REAL Job Description (Example 1)**
+
+**Role:** Junior Software Developer
+We are hiring a Junior Software Developer to work on web applications using Java and Spring Boot.
+Salary: ₹4–6 LPA | Location: Bengaluru | Apply via company careers page.
+
+---
+
+### ❌ **FAKE Job Description (Example 1)**
+
+**Urgent Hiring – Software Engineer**
+Earn ₹50,000/week from home. No skills required.
+Pay ₹2,000 registration fee to confirm your seat. Limited slots!
+
+---
+
+### ✅ **REAL Job Description (Example 2)**
+
+**Role:** Data Analyst Intern
+Responsibilities include data cleaning, SQL queries, and dashboard creation in Power BI.
+Stipend: ₹15,000/month | Duration: 6 months | Official email domain provided.
+
+---
+
+### ❌ **FAKE Job Description (Example 2)**
+
+**Work From Home Job – Freshers Welcome**
+Company name confidential. Immediate joining.
+Send Aadhaar & bank details on WhatsApp to get offer letter.
+
+---
+
+### 🔍 **Key Fake Job Indicators (for your ML model)**
+
+* Registration fees
+* Unrealistic salary
+* No company details
+* Personal info asked early
+* WhatsApp/Telegram-only contact
+
+If you want, I can **generate a labeled dataset (CSV/JSON)** or **add edge‑case samples** for better model accuracy.

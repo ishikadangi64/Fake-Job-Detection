@@ -1,0 +1,175 @@
+<!-- detector/templates/detector/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Scam Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background: white;
+            border: 1px solid #ddd;
+        }
+
+        .fake {
+            color: red;
+            font-weight: bold;
+        }
+
+        .real {
+            color: green;
+            font-weight: bold;
+        }
+
+        .warning {
+            color: orange;
+            font-weight: bold;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #aaa;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔍 Job Scam Analyzer</h1>
+
+<!-- Error Message -->
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<!-- Form -->
+<form method="post">
+    {% csrf_token %}
+    <textarea name="job_text" rows="8" placeholder="Paste job description here...">{{ job_text }}</textarea>
+    <br>
+    <button type="submit">Analyze</button>
+</form>
+
+<!-- RESULT SECTION -->
+{% if label %}
+<div class="box">
+    <h2>📊 Analysis Result</h2>
+
+    <p>
+        <b>Prediction:</b>
+        {% if label == "FAKE" %}
+            <span class="fake">⚠️ FAKE</span>
+        {% else %}
+            <span class="real">✅ REAL</span>
+        {% endif %}
+    </p>
+
+    <p><b>Scam Probability (ML):</b> {{ prob }}%</p>
+    <p><b>Risk Score (Rules):</b> {{ risk }}%</p>
+
+    <p>
+        <b>Final Scam Score:</b>
+        {% if final_score >= 60 %}
+            <span class="fake">{{ final_score }}% (High Risk)</span>
+        {% elif final_score >= 30 %}
+            <span class="warning">{{ final_score }}% (Moderate Risk)</span>
+        {% else %}
+            <span class="real">{{ final_score }}% (Low Risk)</span>
+        {% endif %}
+    </p>
+
+    {% if flags %}
+        <h3>⚠️ Suspicious Keywords Detected</h3>
+        <ul>
+            {% for f in flags %}
+                <li style="color:red;">{{ f }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <!-- Explanation -->
+    {% if label == "FAKE" %}
+        <p class="fake">
+            ⚠️ This job is highly suspicious due to strong scam indicators.
+        </p>
+
+        {% if prob < 50 %}
+        <p class="warning">
+            ⚠️ Detected mainly using rule-based system (keywords/patterns).
+        </p>
+        {% endif %}
+
+        <p>
+            🚫 Avoid paying any fees or sharing personal/bank details.
+        </p>
+    {% else %}
+        <p class="real">
+            ✅ This job appears safe, but always verify before applying.
+        </p>
+    {% endif %}
+
+</div>
+{% endif %}
+
+<!-- METRICS SECTION -->
+<div class="box">
+    <h2>📈 Model Performance</h2>
+
+    <p><b>Accuracy:</b> {{ accuracy }}%</p>
+    <p><b>Precision:</b> {{ precision }}%</p>
+    <p><b>Recall:</b> {{ recall }}%</p>
+    <p><b>F1 Score:</b> {{ f1 }}%</p>
+
+    <h3>Confusion Matrix</h3>
+    <table>
+        <tr>
+            <th></th>
+            <th>Pred Fake</th>
+            <th>Pred Real</th>
+        </tr>
+        <tr>
+            <th>Actual Fake</th>
+            <td>{{ confusion_matrix.0.0 }}</td>
+            <td>{{ confusion_matrix.0.1 }}</td>
+        </tr>
+        <tr>
+            <th>Actual Real</th>
+            <td>{{ confusion_matrix.1.0 }}</td>
+            <td>{{ confusion_matrix.1.1 }}</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
